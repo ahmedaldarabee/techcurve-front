@@ -1,0 +1,56 @@
+<nav class="navbar navbar-expand-lg navbar-light">
+    <!-- li.nav-item*4>a.nav-link + alt + shift + f reformat page -->
+
+    <div class="container">
+        <a routerLink="/" class="navbar-brand" routerLink="/">
+            <img src="imgs/tcurve.png" class="logo rounded" alt="logo image of techno curve">
+            <i class="text-white"> Techno Curve </i>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a routerLink="/" class="nav-link">Home</a></li>
+                <li class="nav-item"><a routerLink="" class="nav-link">Shopping</a></li>
+                <li class="nav-item"><a routerLink="" class="nav-link">About us</a></li>
+                <li class="nav-item"><a routerLink="" class="nav-link">Best Seller</a></li>
+            </ul>
+
+            <form class="form-inline mx-auto">
+                <div class="inout-group flex">
+                    <input type="search" class="form-control" placeholder="search..." >
+                    <div class="input-group-append">
+                        <button class="btn btn-light flex-center" type="submit">
+                            <i class="material-icons">search</i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <ul class="navbar-nav ml-auto align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="Basket">
+                        <i class="material-icons">shopping_cart</i>
+                    </a>
+                    
+                    <li class="nav-item dropdown">
+                        <a 
+                        (click)="ToggleDropdown()"
+                        class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
+                            <i class="material-icons">account_circle</i>
+                        </a>
+
+                        <div [class.show]="isToggled" class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item flex-between" routerLink="/account/Register">Register <i class="fa fa-user-plus"></i></a>
+                            <a class="dropdown-item flex-between" routerLink="/account/Login">Login <i class="fa fa-sign-in"></i></a>
+                            <a class="dropdown-item flex-between" matBadge="1" matBadgeSize="large" routerLink="/orders"> My Order <i class="fa fa-list"></i></a>
+                        </div>
+                    </li>
+            </ul>
+        </div>
+    </div>
+</nav>
