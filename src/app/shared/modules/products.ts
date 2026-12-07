@@ -1,13 +1,13 @@
 export interface IProduct {
-  name: string
-  description: string
-  newPrice: number
-  oldPrice: number
-  photos: IPhoto[]
+  name: string;
+  description: string;
+  newPrice: number;
+  oldPrice: number;
+  photos: IPhoto[];
   categoryName: string
 }
 
 export interface IPhoto {
-  imgName: string
+  imgName: string;
   productId: number
 }

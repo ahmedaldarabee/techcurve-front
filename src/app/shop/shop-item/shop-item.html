@@ -1,0 +1,35 @@
+<div class="card h-100">
+    <img src="http://localhost:5089/{{product().photos[0]?.imgName}}" alt="" class="card-img-top">
+    
+    <div class="card-body">
+        <div class="thumbnails mb-3">
+            @for (item of product().photos; track $index) {
+                <img src="http://localhost:5089/{{item?.imgName}}" alt="smaller product image about product " class="thumbnail-img small-img">
+            }
+        </div>
+
+        <h5 class="card-title">{{product()?.name ?? " "}}</h5>
+        <p class="card-text">{{product()?.description ?? "" }}</p>
+        <p class="price">
+            <span class="main-price">{{ product()?.newPrice | currency:'JOD'  }}</span>
+            <span class="old-price">{{ product()?.oldPrice | currency:'JOD'  }}</span>
+        </p>
+        <div class="rating mb-3"></div>
+        
+        <button type="button" class="btn btn-outline-primary favorite-icon">
+            <i class="fa fa-bookmark "></i>
+        </button>
+    
+        <div class="d-flex justify-content-between align-items-start">
+            <button type="button" class="btn btn-dark">
+                Add to cart
+                <i class="fa fa-shopping-cart"></i>
+            </button>
+
+            <button type="button" class="btn btn-success">
+                Details
+                <i class="fa fa-info-circle"></i>
+            </button>
+        </div>
+    </div>
+</div>

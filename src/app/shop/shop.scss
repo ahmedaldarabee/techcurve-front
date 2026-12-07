@@ -1,0 +1,76 @@
+$primary-color: #222;
+$secondary-color: #5c6bc0;
+$third-color: #192464;
+$background-color: #f8f9fa;
+$text-color: #212529;
+$border-radius: 0.5rem;
+$transition-duration: 0.3s;
+$danger-color: #dc3545;
+$star-color:#ffc107;
+*{
+  box-sizing: border-box !important;
+}
+
+.pointer{
+    cursor: pointer;
+}
+
+.flex-between{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-center{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.custom-list-group {
+  .custom-list-item {
+    transition: background-color $transition-duration ease, color $transition-duration ease;
+      &.active {
+        background-color:$third-color;
+        border: none;
+        color: #fff;
+        .arr-icon {
+            display: block !important;
+        }
+    }
+  }
+}
+
+.cardas {
+  width: 18rem;
+  padding: 1rem;
+  text-align: center;
+  border-radius: .8rem;
+  background-color: white;
+}
+
+.card__skeleton {
+  background-image: linear-gradient(
+    90deg,
+    #ccc 0px,
+    rgb(229 229 229 / 90%) 40px,
+    #ccc 80px
+  );
+  background-size: 300%;
+  background-position: 100% 0;
+  border-radius: inherit;
+  animation: shimmer 1.5s infinite;
+}
+
+.card__title {
+  height: 15px;
+  margin-bottom: 15px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -100% 0;
+  }
+}
