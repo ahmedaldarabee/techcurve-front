@@ -3,6 +3,11 @@ $secondary-color: #5c6bc0;
 $danger-color: #dc3545;
 $star-color:#ffc107;
 
+
+img {
+  aspect-ratio: 1 / 1;
+}
+
 .card {
   cursor: pointer;
   border: .1px solid #f2eeee;
@@ -33,7 +38,8 @@ $star-color:#ffc107;
   height: 50px;
   border: 1px solid transparent;
   transition: border-color 0.3s;
-
+  object-fit: contain;
+  
   &:hover {
     border-color: $primary-color;
   }

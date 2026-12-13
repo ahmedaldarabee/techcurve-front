@@ -13,10 +13,10 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav mr-auto">
-                <li class="nav-item"><a routerLink="/" class="nav-link">Home</a></li>
-                <li class="nav-item"><a routerLink="" class="nav-link">Shopping</a></li>
-                <li class="nav-item"><a routerLink="" class="nav-link">About us</a></li>
-                <li class="nav-item"><a routerLink="" class="nav-link">Best Seller</a></li>
+                <li class="nav-item"><a routerLink="/" class="nav-link" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+                <li class="nav-item"><a routerLink="/shop" class="nav-link" routerLinkActive="active-link">Shopping</a></li>
+                <li class="nav-item"><a routerLink="/" class="nav-link">About us</a></li>
+                <li class="nav-item"><a routerLink="/" class="nav-link">Best Seller</a></li>
             </ul>
 
             <form class="form-inline mx-auto">
@@ -32,8 +32,8 @@
 
             <ul class="navbar-nav ml-auto align-items-center">
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="Basket">
-                        <i class="material-icons">shopping_cart</i>
+                    <a class="nav-link" routerLink="/basket">
+                        <i matBadge="{{(basketItems|async)?.basketItems?.length ?? 0}}" matBadgeColor="warn" class="material-icons">shopping_cart</i>
                     </a>
                     
                     <li class="nav-item dropdown">

@@ -1,13 +1,21 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { IProduct } from '../../shared/modules/products';
+import { RouterLink } from '@angular/router';
+import { BasketService } from '../../basket/basket.service';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, RouterLink],
   selector: 'app-shop-item',
   styleUrl: './shop-item.scss',
   templateUrl: './shop-item.html',
 })
 export class ShopItem {
-  product = input.required<IProduct>();
+  public product = input.required<IProduct>();
+  private basketService = inject(BasketService);
+
+  SetBasketItem(){
+    this.basketService.AddItemToBasket(this.product());
+  }
+
 }
