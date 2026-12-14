@@ -1,1 +1,71 @@
-<p>basket works!</p>
+@if (basket?.id === null) {
+    <p class="text-center text-danger">Oops, there are no items yet!</p>
+}@else{
+<div class="container pt-4 flex-container">
+    <div class="basket-container">
+        <table class="table table-hover custom-table">
+            <thead>
+                <tr class="bg-info text-white">
+                    <th>Product</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @for (item of basket?.basketItems ?? []; track $index) {
+                <tr class="pointer">
+                    <td>
+                        <a class="text-dark text-decoration-none"
+                            routerLink="/product-details/{{item?.id}}">
+                            {{item?.name}}
+                        </a>
+                    </td>
+                    <td>
+                        <img 
+                            src="http://localhost:5089/{{item?.image}}"
+                            class="product-image img-fluid" alt="{{item?.name}} image">
+                    </td>
+                    
+                    <td class="description">{{item?.description}}</td>
+                    <td>{{item.price|currency:'JOD'}}</td>
+                    <td>
+                        <div class="flex-center">
+                            <button 
+                                (click)="DecreaseQuantity(item)"
+                                title="decrease quantity"
+                                class="btn btn-sm text-info" 
+                                type="button">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            
+                            <span title="quantity"> {{item.quantity}}</span>
+                            
+                            <button
+                                (click)="IncreaseQuantity(item)"
+                                title="increase quantity"
+                                class="btn btn-sm text-danger"
+                                type="button">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td> {{+(item.quantity*item.price) | currency:'JOD'}} </td>
+                    <td>
+                        <button 
+                        (click)="RemoveBasketItem(item)"
+                            type="button"
+                            class="btn btn-danger">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+}
