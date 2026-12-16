@@ -2,7 +2,7 @@
     <p class="text-center text-danger">Oops, there are no items yet!</p>
 }@else{
 <div class="container pt-4 flex-container">
-    <div class="basket-container">
+    <div class="basket-container flex-center">
         <table class="table table-hover custom-table">
             <thead>
                 <tr class="bg-info text-white">
@@ -66,6 +66,12 @@
             }
             </tbody>
         </table>
+        
+        <div class="order-summary">
+            <app-order-total></app-order-total>
+            <a routerLink="/checkout" class="btn btn-dark w-100 mt-3">complete checkout process</a>
+        </div>
     </div>
+    
 </div>
 }

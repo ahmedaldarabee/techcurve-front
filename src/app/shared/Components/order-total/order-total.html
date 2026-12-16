@@ -1,0 +1,28 @@
+@if (basketTotals$ | async; as basketTotals) {
+<div class="order-summary bg-light text-uppercase text-info p-3 text-center">
+  Order Summary
+</div>
+
+<div class="order-details p-3">
+  <p style="font-style: italic;">Shipping will be added on total price</p>
+  
+   <ng-container>
+        <ul class="list-unstyled mb-4">
+            <li class="d-flex justify-content-between border-bottom py-3">
+                <strong class="text-muted">Sub total price: </strong>
+                <strong>{{basketTotals.subTotal|currency:'JOD'}}</strong>
+            </li>
+            <li class="d-flex justify-content-between border-bottom py-3">
+                <strong class="text-muted">Shipping price:</strong>
+                <strong>{{basketTotals.shipping|currency:'JOD'}}</strong>
+            </li>
+            <li class="d-flex justify-content-between border-bottom py-3">
+                <strong class="text-muted">Total Price: </strong>
+                <strong>{{basketTotals.total|currency:'JOD'}}</strong>
+            </li>
+        </ul>
+        </ng-container>
+</div>
+} @else {
+    <p class="text-danger">Oops, there are no items yet!</p>
+}

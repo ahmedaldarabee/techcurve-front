@@ -22,11 +22,10 @@ export class NavBar implements OnInit{
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)){
-      const basketId : string | any = localStorage.getItem('basketId');
+      let basketId : string = localStorage.getItem('basketId') as string;
   
       this.basketService.GetBasket(basketId).subscribe({        
-        next:((value:IBasket) => {
-          console.log(value);
+        next:((value:IBasket | null) => {
           this.basketItems = this.basketService.basket$;
         }),error(err){
           console.log(err);

@@ -91,9 +91,9 @@ $transition-duration: 0.3s;
         color: $light-color;
         transition: background-color $transition-duration ease;
 
-        &:hover {
-          background-color: darken($accent-color, 10%);
-        }
+        // &:hover {
+        //   background-color: darken($accent-color, 10%);
+        // }
       }
     }
   }

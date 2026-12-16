@@ -15,7 +15,7 @@
 .custom-table {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   border-radius: 10px;
-  overflow: hidden;
+  overflow-y: auto;
   background-color: #fff;
   width: 84%;
   font-size: 1.1em; /* Larger font size for better readability */
@@ -60,4 +60,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 10px;
+}
+
+.order-summary{
+  width: 350px;
+}
+@media (max-width: 992px) {
+
+  .flex-center{
+    flex-direction: column;
+  }
 }

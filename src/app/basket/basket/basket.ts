@@ -4,9 +4,10 @@ import { IBasket, IBasketItem } from '../../shared/modules/basket';
 import { BasketService } from '../basket.service';
 import { CurrencyPipe } from '@angular/common';
 import { BasketRoutingModule } from '../basket-routing-module';
+import { OrderTotal } from '../../shared/Components/order-total/order-total';
 
 @Component({
-  imports: [CurrencyPipe, BasketRoutingModule],
+  imports: [CurrencyPipe, BasketRoutingModule, OrderTotal],
   selector: 'app-basket',
   styleUrl: './basket.scss',
   templateUrl: './basket.html',

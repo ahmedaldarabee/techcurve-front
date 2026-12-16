@@ -32,26 +32,25 @@
                     <div class="product-title text-bold my-3">{{product()?.name}}</div>
  
                     <div class="price-area">
-                        <p class="old-price mb-1 text-danger"><del>{{product()?.oldPrice | currency:"JOD"}}</del></p>                        
+                        <p class="old-price mb-1 text-danger">
+                            <del>{{product()?.oldPrice | currency:"JOD"}}</del>
+                            <span class="old-price-discount"> ( {{CalculateDiscount() | currency:"JOD"}}% ) off</span>
+                        </p>                        
                         <p class="new-price text-bold mb-1">{{product()?.newPrice | currency:"JOD"}}</p>
                         
                         <div class="mb-3">
-                            <p>Quantity: 1</p>
+                            <p>Quantity: {{quantity()}}</p>
                             <div class="quantity-handler">
-                                <button type="button" class="shadow btn custom-btn rounded">+</button>
-                               <button type="button" class="shadow btn custom-btn rounded">-</button>   
+                                <button (click)="IncrementQuantity()" type="button" class="shadow btn custom-btn rounded">+</button>
+                               <button (click)="DecrementQuantity()" type="button" class="shadow btn custom-btn rounded">-</button>   
                             </div>
                         </div>
                     </div>
  
                     <div class="buttons d-flex">
                         <button type="button" class="block shadow btn custom-btn rounded">Wishlist &nbsp; <i class=" fa fa-heart"></i></button>
-                        <button type="button" class="block shadow btn custom-btn rounded">Add to cart &nbsp; <i class="fa fa-shopping-cart" aria-hidden="true"></i></button>
-                        <button type="button" class="block shadow btn custom-btn rounded" routerLink="/shop">Shopping &nbsp;<i class="fa fa-shopping-basket" aria-hidden="true"></i></button>
-                        
-                        <div class="block quantity">
-                            <input type="number" class="form-control" id="cart_quantity" value="1" min="0" max="5" placeholder="Enter email" name="cart_quantity">
-                        </div>
+                        <button (click)="AddToBasket()" type="button" class="block shadow btn custom-btn rounded">Add to cart &nbsp; <i class="fa fa-shopping-cart" aria-hidden="true"></i></button>
+                        <button type="button" class="block shadow btn custom-btn rounded" routerLink="/shop">Shopping &nbsp;<i class="fa fa-shopping-basket" aria-hidden="true"></i></button>                        
                     </div>
                 </div>
  

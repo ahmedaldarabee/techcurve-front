@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { BehaviorSubject, tap } from 'rxjs';
+import { BehaviorSubject, map, Observable, of } from 'rxjs';
 import { Basket, IBasket, IBasketItem, IBasketTotal } from '../shared/modules/basket';
 import { IProduct } from '../shared/modules/products';
 
@@ -12,35 +12,31 @@ export class BasketService {
     private basketSrc = new BehaviorSubject<IBasket | null>(null); //enable value to be sharable between used components and get latest updated value !
     public basket$ = this.basketSrc.asObservable(); //  asObservable enable main shared value to be read-only just ! 
 
-    private basketTotalSrc = new BehaviorSubject<IBasketTotal | null>(null);
-    public basketTotal$ = this.basketTotalSrc.asObservable();
+    public basketTotal$ = this.basket$.pipe(
+        map((basket: IBasket | null) => this.calculateBasketTotal(basket))
+    );
 
-    public calcTotalPrice(){
-        let basket : IBasket | any = this.GetCurrentBasketValue();
-        let shipping = 0; // as a initial value even we do payment process
-        let subTotal = basket.basketItems.reduce((a : any, c: any) => {
-            return (c.price*c.quantity) + a;
-        },0); 
+    public GetBasket(id: string): Observable<IBasket | null>{
+        if (!id) {
+            this.basketSrc.next(null);
+            return of(null);
+        }
 
-        let total = Number(shipping + subTotal);
-        this.basketTotalSrc.next({total,subTotal,shipping})
-    }
-
-    public GetBasket(id: string){
         return this.http.get<IBasket>(this.baseURL+`Baskets/GetBasketItem/${id}`).pipe(
-            tap((value:IBasket) => {
+            map((value:IBasket) => {
                 this.basketSrc.next(value);
-                this.calcTotalPrice();
                 return value;
             })
         );
     }
 
     public SetBasket(basket: IBasket){
+        this.basketSrc.next(basket);
         return this.http.post(this.baseURL+'Baskets/AddBasketItem',basket).subscribe({
             next:(value:IBasket | any) => {
-                this.basketSrc.next(value);
-                this.calcTotalPrice();
+                if (value?.id && Array.isArray(value.basketItems)) {
+                    this.basketSrc.next(value);
+                }
             },
             error(err){
                 console.log(err);
@@ -49,11 +45,9 @@ export class BasketService {
     }
 
     public DeleteBasket(basket: IBasket){
+        this.basketSrc.next(null);
+        localStorage.removeItem('basketId');
         return this.http.delete(this.baseURL+`Baskets/DeleteBasketItem/${basket.id}`).subscribe({
-            next:() => {
-                this.basketSrc.next(null);
-                localStorage.removeItem(basket.id);
-            },
             error(err){
                 console.log(err);
             }
@@ -61,15 +55,15 @@ export class BasketService {
     }
 
     public GetCurrentBasketValue(){
-        return this.basketSrc.value;//it will return overall data of IBasket, as { id: "abc123", basketItems: [ {name:"iPhone 15",..., quantity:2} ] }
+        //it will return overall data of IBasket, as { id: "abc123", basketItems: [ {name:"iPhone 15",..., quantity:2} ] }
+        return this.basketSrc.value;
     }
 
     public AddItemToBasket(product: IProduct,quantity: number = 1){
         let item: IBasketItem = this.MapProductToBasket(product,quantity);
-        let basket: IBasket | null | any = this.GetCurrentBasketValue();
+        let basket: IBasket | null = this.GetCurrentBasketValue();
 
-
-        if(basket.id === null){
+        if(!basket){
             basket = this.CreateBasket();
         }
 
@@ -79,31 +73,35 @@ export class BasketService {
 
 
     public IncreaseBasketItemsQuantity(Item: IBasketItem){
-        let basket: IBasket | any = this.GetCurrentBasketValue();
-        
-        console.log('current basket value [ Increase ]: ', basket);
+        let basket: IBasket | null = this.GetCurrentBasketValue();
+        if (!basket) return;
 
-        let index : IBasketItem | any = basket.basketItems.findIndex((item : any) => item.id === Item.id);
-        basket.basketItems[index].quantity++;
-        this.SetBasket(basket);
+        const index = basket.basketItems.findIndex((item) => item.id === Item.id);
+        if (index !== -1) {
+            basket.basketItems[index].quantity++;
+            this.SetBasket(basket);
+        }
     }
 
     public decreaseBasketItemsQuantity(Item: IBasketItem){
-        let basket: IBasket | any = this.GetCurrentBasketValue();
-        
-        console.log('current basket value [ Decrease ]: ', basket);
+        let basket: IBasket | null = this.GetCurrentBasketValue();
+        if (!basket) return;
 
-        let index : IBasketItem | any = basket.basketItems.findIndex((item : any) => item.id === Item.id);
+        const index = basket.basketItems.findIndex((item) => item.id === Item.id);
+        if (index === -1) return;
+
         if(basket.basketItems[index].quantity > 1){
             basket.basketItems[index].quantity--;
             this.SetBasket(basket);
         }else{
             this.RemoveItemFromBasket(Item);
         }
+
     }
     
     public RemoveItemFromBasket(Item: IBasketItem){
-        let basket = this.GetCurrentBasketValue();
+        let basket : IBasket | null = this.GetCurrentBasketValue();
+        if (!basket) return;
         //some : boolean => to check if we have at least one product [ item ] or not !
         if(basket?.basketItems.some(info => info.id === Item.id)){
             basket.basketItems = basket.basketItems.filter(items => items.id !== Item.id);
@@ -115,6 +113,7 @@ export class BasketService {
         }
     }
 
+    
     private MapProductToBasket(product: IProduct, quantity: number):IBasketItem {
         return {
             id:product.id,
@@ -143,5 +142,18 @@ export class BasketService {
             basketItems[index].quantity += quantity;
         }
         return basketItems;
+    }
+    
+    private calculateBasketTotal(basket: IBasket | null): IBasketTotal {
+        const shippingValue = 0;
+        const subTotalValue = basket?.basketItems?.reduce((total, item) => {
+            return total + Number(item.price) * Number(item.quantity);
+        }, 0) ?? 0;
+
+        return {
+            total: shippingValue + subTotalValue,
+            subTotal: subTotalValue,
+            shipping: shippingValue
+        };
     }
 }
