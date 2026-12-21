@@ -3,11 +3,12 @@ import { inject, Service } from '@angular/core';
 import { IPagination } from '../shared/modules/pagination';
 import { ICategory } from '../shared/modules/category';
 import { IProduct } from '../shared/modules/products';
+import { environment } from '../../environments/environment.development';
 
 @Service()
 export class ShopService {
     private http = inject(HttpClient); //modular way of then constructor!
-    baseURL:string = 'http://localhost:5089/api/';
+    private baseURL = environment.baseURL;
 
     getProducts(pageSize:number,pageNumber:number,categoryId?:number,selectedSort?:any,searchKeyword?:string){
         let param = new HttpParams();

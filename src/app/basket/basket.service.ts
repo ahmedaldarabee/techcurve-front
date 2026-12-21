@@ -3,11 +3,12 @@ import { inject, Service } from '@angular/core';
 import { BehaviorSubject, map, Observable, of } from 'rxjs';
 import { Basket, IBasket, IBasketItem, IBasketTotal } from '../shared/modules/basket';
 import { IProduct } from '../shared/modules/products';
+import { environment } from '../../environments/environment.development';
 
 @Service()
 export class BasketService {
     private http = inject(HttpClient);
-    private baseURL:string = 'http://localhost:5089/api/';
+    private baseURL = environment.baseURL;
 
     private basketSrc = new BehaviorSubject<IBasket | null>(null); //enable value to be sharable between used components and get latest updated value !
     public basket$ = this.basketSrc.asObservable(); //  asObservable enable main shared value to be read-only just ! 

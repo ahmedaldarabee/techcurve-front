@@ -1,3 +1,6 @@
 <app-nav-bar></app-nav-bar>
 <ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+@if (isBrowser) {
+    <ngx-sonner-toaster richColors position="top-right" />
+}
 <router-outlet />

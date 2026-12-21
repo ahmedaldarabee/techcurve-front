@@ -1,0 +1,53 @@
+<section class="pt-5 flex-center">
+  <div class="form-container">
+    <h2 class="text-center">Sign In</h2>
+    <p class="text-center gray">Welcome back in your real world</p>
+    <form [formGroup]="_formGroup" (ngSubmit)="Submit()">
+      <div class="form-group mt-2">
+        <label for="email">Email</label>
+        <input 
+            id="email"
+            name="email"
+            type="email"
+            class="form-control"
+            formControlName="Email"
+            [class.is-valid]="_email?.valid"
+            [class.is-invalid]="_email?.invalid && (_email?.touched || _email?.dirty)"
+        />
+        @if (_email?.invalid && (_email?.touched || _email?.dirty)) {
+          @if (_email?.hasError('required')) {
+            <span class="text-danger">email name is required</span>
+          } @else if (_email?.hasError('email')) {
+            <span class="text-danger">enter correct email as <span class="font-bold"> example@ex.ex</span> </span>
+          }
+        }
+      </div>
+      <div class="form-group mt-2">
+        <label for="password">Password</label>
+        <input
+            id="password"
+            name="password"
+            type="password"
+            class="form-control"
+            formControlName="Password"
+            [class.is-valid]="_password?.valid && (_password?.touched || _password?.dirty)"
+            [class.is-invalid]="_password?.invalid && (_password?.touched || _password?.dirty)"
+        />
+        @if (_password?.invalid && (_password?.touched || _password?.dirty)) {
+          @if (_password?.hasError('required')) {
+            <span class="text-danger">password is required</span>
+          } @else if (_password?.hasError('pattern')) {
+            <span class="text-danger gray"> 
+              Password must contain at least one number, one special character (#$&#64; !. ), and be at least 8 characters long. 
+            </span>
+          }
+        }
+      </div>
+
+        <div class="form-group mt-3">
+          <button type="submit" [disabled]="_formGroup.invalid" class="btn btn-dark w-100">Logged In</button>
+        </div>
+        <a routerLink="/forget-password" class="text-decoration-none text-dark w-100 mt-2"> Forget Password</a>
+    </form>
+  </div>
+</section>
