@@ -1,0 +1,18 @@
+ <form [formGroup]="deliveryMethodForm">
+    <mat-radio-group formControlName="deliveryMethodKey" (change)="HandlingShippingDelivery($event)" aria-label="Select an option">
+        @for (item of deliveries(); track item?.id ?? $index) {
+            <mat-radio-button [value]="item.id">
+                <div class="flex-content position-handling">
+                    <p class="name fw-bold"> {{item.name}}</p>
+                    <p class="handle-des">{{item.description}} - {{item.deliveryTime}}</p>
+                </div>
+                <p class="fw-semibold price">Price: <span class="text-danger">{{item.price | currency:'JOD'}}</span></p>
+            </mat-radio-button>
+        }
+    </mat-radio-group>
+
+    <div class="mt-4">
+        <button matButton matStepperPrevious>Back</button>
+        <button matButton matStepperNext>Next</button>
+    </div>
+</form>

@@ -1,0 +1,20 @@
+<mat-stepper aria-label="Horizontal stepper" [linear]="true" #stepper class="pointer">
+
+  <mat-step [stepControl]="Address">
+    <form [formGroup]="Address">
+      <ng-template matStepLabel>User Address</ng-template>
+      <app-address ngSkipHydration [address]="Address"></app-address>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="DeliveryMethodForm" label="Delivery Method" class="pointer">
+    <form [formGroup]="DeliveryMethodForm">
+      <app-delivery ngSkipHydration [deliveryMethodForm]="DeliveryMethodForm"></app-delivery>
+    </form>
+  </mat-step>
+
+  <mat-step label="Payment Checkout">
+    <app-payment [delivery]="DeliveryMethodForm" [address]="Address"></app-payment>
+  </mat-step>
+
+</mat-stepper>

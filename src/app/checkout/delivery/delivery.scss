@@ -1,0 +1,24 @@
+.flex-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.name {
+    align-self: self-start;
+}
+
+.handle-des{
+    margin-top: -5px;
+}
+
+.position-handling{
+    position: relative;
+    top: 40px;
+
+}
+.price{
+    position: relative;
+    top: 30px;
+}

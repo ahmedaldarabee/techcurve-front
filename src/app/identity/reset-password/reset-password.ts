@@ -34,7 +34,8 @@ private readonly _identityService = inject(IdentityService);
     if(!this.isBrowser) return;
     
     this._route.queryParamMap
-      .pipe(take(1), takeUntilDestroyed(this._destroyRef))
+      .pipe(take(1),
+       takeUntilDestroyed(this._destroyRef))
       .subscribe((params) => {
         this.account.email = params.get('email')?.trim() ?? '';
         this.account.token = params.get('code')?.trim() ?? '';

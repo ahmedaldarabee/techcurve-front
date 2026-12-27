@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { BehaviorSubject, map, Observable, of } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, Observable, of } from 'rxjs';
 import { Basket, IBasket, IBasketItem, IBasketTotal } from '../shared/modules/basket';
 import { IProduct } from '../shared/modules/products';
 import { environment } from '../../environments/environment.development';
+import { IDelivery } from '../shared/modules/order-delivery';
 
 @Service()
 export class BasketService {
@@ -12,9 +13,10 @@ export class BasketService {
 
     private basketSrc = new BehaviorSubject<IBasket | null>(null); //enable value to be sharable between used components and get latest updated value !
     public basket$ = this.basketSrc.asObservable(); //  asObservable enable main shared value to be read-only just ! 
+    private shippingPriceSrc = new BehaviorSubject<number>(0);//BehaviorSubject also it will handle up-to-date changes to value.
 
-    public basketTotal$ = this.basket$.pipe(
-        map((basket: IBasket | null) => this.calculateBasketTotal(basket))
+    public basketTotal$ = combineLatest([this.basket$, this.shippingPriceSrc]).pipe(
+        map(([basket, shippingPrice]) => this.calculateBasketTotal(basket, shippingPrice))
     );
 
     public GetBasket(id: string): Observable<IBasket | null>{
@@ -64,7 +66,7 @@ export class BasketService {
         let item: IBasketItem = this.MapProductToBasket(product,quantity);
         let basket: IBasket | null = this.GetCurrentBasketValue();
 
-        if(!basket){
+        if(!basket?.id){
             basket = this.CreateBasket();
         }
 
@@ -145,16 +147,19 @@ export class BasketService {
         return basketItems;
     }
     
-    private calculateBasketTotal(basket: IBasket | null): IBasketTotal {
-        const shippingValue = 0;
+    private calculateBasketTotal(basket: IBasket | null, shippingPrice: number): IBasketTotal {
         const subTotalValue = basket?.basketItems?.reduce((total, item) => {
             return total + Number(item.price) * Number(item.quantity);
         }, 0) ?? 0;
 
         return {
-            total: shippingValue + subTotalValue,
+            total: shippingPrice + subTotalValue,
             subTotal: subTotalValue,
-            shipping: shippingValue
+            shipping: shippingPrice
         };
+    }
+
+    public UpdateShippingPrice(selectedDelivery: IDelivery): void {
+        this.shippingPriceSrc.next(selectedDelivery.price);
     }
 }

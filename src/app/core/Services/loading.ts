@@ -9,12 +9,13 @@ export class Loading {
     show(): void{
         this.requestCount.update(count => count+1);
         this._service.show(undefined,{
-            type: 'ball-atom',
-            size: 'medium',
-            bdColor: 'rgba(0,0,0,0.8)',
-            color: '#ffffff',
-            zIndex: 99999,
+            name:"sample",
+            bdColor:"rgba(0,0,0,0.8)",
+            size:"small",
+            color:"#ffffff",
+            type:"line-spin-clockwise-fade-rotating",
             fullScreen: true,
+            zIndex: 99999,
         });
     }
 
