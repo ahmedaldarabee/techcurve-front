@@ -10,7 +10,7 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [MatButtonModule, MatStepperModule,RouterLink],
+  imports: [MatButtonModule, MatStepperModule, RouterLink],
   selector: 'app-payment',
   styleUrl: './payment.scss',
   templateUrl: './payment.html',
@@ -22,6 +22,7 @@ export class Payment implements OnInit{
   private _toastService = inject(ToastService);
   private _router = inject(Router);
   public isOrderCreated = signal<boolean>(false);
+  public orderId = signal<number>(0);
 
   @Input({ required: true }) delivery!: FormGroup;
   @Input({ required: true }) address!: FormGroup;
@@ -36,9 +37,10 @@ export class Payment implements OnInit{
       next: (response:IOrder) => {
         this._toastService.success('Successfully Order Creation','wait to receive it as possible in next times');
         this.isOrderCreated.set(true);
-        
+        this.orderId.set(response.id);
+
         this._router.navigate(['/checkout/order-details'],{queryParams:{
-          orderId:response.id
+          orderId:this.orderId()
         }});
       },
       error: (err) => {

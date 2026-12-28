@@ -162,4 +162,18 @@ export class BasketService {
     public UpdateShippingPrice(selectedDelivery: IDelivery): void {
         this.shippingPriceSrc.next(selectedDelivery.price);
     }
+
+    public ClearFullBasket(){
+       this.basketSrc.next(null);
+        localStorage.removeItem('basketId');
+    }
+
+    public PaymentHandler(deliveryMethodId: number = 1){
+        const basketId = this.GetCurrentBasketValue()?.id;
+        return this.http.post(this.baseURL+`Payments/create-payment?basketId=${basketId}&deliveryMethodId=${deliveryMethodId}`,{}).pipe(
+            map((value:IBasket | any) => {
+                this.basketSrc.next(value);
+            })
+        );
+    }
 }

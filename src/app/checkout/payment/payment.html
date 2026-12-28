@@ -1,5 +1,8 @@
 <div>
-    <p class="fw-bold">Done, now if you sure from all last data, you can click on create order button in next bellow !</p>
+    <p class="fw-bold">Good, now if you sure from all last data, do click create order button !</p>
+    @if (isOrderCreated()) {
+        <a [routerLink]="['/checkout/order-details']" [queryParams]="{ orderId: orderId() }" class="btn btn-info">visit my orders</a>
+    }
 </div>
 <div class="mt-4">
     <button mat-raised-button matButton matStepperPrevious>Back</button>

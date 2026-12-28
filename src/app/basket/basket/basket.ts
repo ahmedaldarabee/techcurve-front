@@ -39,4 +39,8 @@ export class Basket implements OnInit{
   DecreaseQuantity(item:IBasketItem){
     this._service.decreaseBasketItemsQuantity(item);
   }
+
+  RemoveAllBaskets(){
+    this._service.ClearFullBasket();
+  }
 }

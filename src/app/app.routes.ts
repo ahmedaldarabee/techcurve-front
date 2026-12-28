@@ -10,6 +10,7 @@ import { Login } from './identity/login/login';
 import { ForgetPassword } from './identity/forget-password/forget-password';
 import { ResetPassword } from './identity/reset-password/reset-password';
 import { OrderDetails } from './checkout/order-details/order-details';
+import { Orders } from './orders/orders';
 
 export const routes: Routes = [
   {path:'',component:Home},
@@ -23,5 +24,6 @@ export const routes: Routes = [
   {path:'forget-password',component:ForgetPassword,title:'Forget Password Page'},  
   {path:'reset-password',component:ResetPassword,title:'Reset Password Page'},  
   {path:'checkout/order-details',component:OrderDetails,title:'Order Details Page'},  
+  {path:'orders',component:Orders,title:'My Order Page'},  
   {path:'**',redirectTo:'/',pathMatch:'full'}  
 ];

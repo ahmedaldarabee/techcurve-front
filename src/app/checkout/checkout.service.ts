@@ -24,4 +24,8 @@ export class CheckoutService {
     CreateOrder(order:ICreateOrder){
         return this.http.post<IOrder>(this.baseURL+'Orders/create-order',order);
     }
+
+    GetOrderById(id: number){
+        return this.http.get<IOrder>(this.baseURL+`Orders/getOrderById/${id}`);
+    }
 }
