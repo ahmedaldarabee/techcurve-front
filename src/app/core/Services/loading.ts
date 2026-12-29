@@ -8,14 +8,13 @@ export class Loading {
 
     show(): void{
         this.requestCount.update(count => count+1);
-        this._service.show(undefined,{
-            name:"sample",
-            bdColor:"rgba(0,0,0,0.8)",
-            size:"small",
-            color:"#ffffff",
-            type:"line-spin-clockwise-fade-rotating",
+        this._service.show('simple',{
+            type: 'square-jelly-box',
+            size: 'medium',
+            bdColor: 'rgba(0,0,0,0.8)',
+            color: '#ffffff',
             fullScreen: true,
-            zIndex: 99999,
+            zIndex: 99999
         });
     }
 

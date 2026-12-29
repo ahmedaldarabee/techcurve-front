@@ -1,0 +1,81 @@
+<section>
+  <div class="container py-3">
+
+    <div class="row d-flex justify-content-center">
+      <div class="col-md-8 col-lg-6 col-xl-4">
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center p-3"
+            style="border-top: 4px solid #192464;">
+            <h5 class="mb-0">Chat messages</h5>
+            
+            <div class="d-flex flex-row align-items-center">
+              <span class="badge  me-3" style="background-color: #192464;">ai chatbot assistance</span>
+            </div>
+
+          </div>
+          <div class="card-body" data-mdb-perfect-scrollbar-init style="position: relative; height: 400px">
+
+            <div class="d-flex flex-row justify-content-start">
+              <img src="imgs/robot.png"
+                alt="avatar 1" style="width: 45px; height: 100%;">
+              <div>
+                <p class="small p-2 ms-3 mb-3 rounded-3 bg-body-tertiary">
+                    Hello! How can I help you today with TechnoCurve's products or services?
+                </p>
+              </div>
+            </div>
+
+            @if (question()) {
+                <div class="d-flex flex-row justify-content-end mb-4 pt-1">
+                  <div>
+                    <p  class="small p-2 me-3 mb-3 text-white rounded-3 bg-dark">{{question()}}</p>
+                  </div>
+                  <img src="imgs/user.png"
+                    alt="avatar 1" style="width: 45px; height: 100%;">
+                </div>
+            }
+
+            @if(loading()){
+              <p>wait for answer...</p>
+            }
+
+            @if (answer()) {
+            <div class="d-flex justify-content-start">
+                <p class="small mb-1">Chatbot Answer</p>
+            </div>
+
+              <div class="d-flex flex-row justify-content-start">
+                <img src="imgs/robot.png"
+                  alt="avatar 1" style="width: 45px; height: 100%;">
+                <div>
+                  <p class="small p-2 ms-3 mb-3 rounded-3 bg-body-tertiary">{{answer()}}</p>
+                </div>
+              </div>
+            }
+
+          </div>
+
+          <div class="card-footer text-muted d-flex justify-content-start align-items-center p-3">
+            <div class="input-group mb-0">
+              <input #userQuestion type="text" [value]="question()" class="form-control" placeholder="Ask here..."
+                aria-label="Recipient's username" aria-describedby="button-addon2" />
+              
+              <button 
+                data-mdb-button-init data-mdb-ripple-init 
+                class="btn"
+                type="submit"
+                (click)="UserQuestionHandler(userQuestion?.value)"
+                id="button-addon2" 
+                style="padding-top: .45rem; background-color: #192464; color: #fff;">
+                <i class="fa fa-send"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

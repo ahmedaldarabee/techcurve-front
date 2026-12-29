@@ -11,6 +11,7 @@ import { ForgetPassword } from './identity/forget-password/forget-password';
 import { ResetPassword } from './identity/reset-password/reset-password';
 import { OrderDetails } from './checkout/order-details/order-details';
 import { Orders } from './orders/orders';
+import { Chatbot } from './chatbot/chatbot';
 
 export const routes: Routes = [
   {path:'',component:Home},
@@ -25,5 +26,6 @@ export const routes: Routes = [
   {path:'reset-password',component:ResetPassword,title:'Reset Password Page'},  
   {path:'checkout/order-details',component:OrderDetails,title:'Order Details Page'},  
   {path:'orders',component:Orders,title:'My Order Page'},  
+  {path:'chatbot',component:Chatbot,title:'Chatbot Page'},  
   {path:'**',redirectTo:'/',pathMatch:'full'}  
 ];
